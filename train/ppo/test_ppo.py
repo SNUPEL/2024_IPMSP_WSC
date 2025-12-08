@@ -13,7 +13,7 @@ device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cp
 if __name__ == "__main__":
     cfg = get_cfg()
 
-    num_job_list = [400]
+    num_job_list = [100] # 현재 IAT 는 100 기준으로 설정되어 있음
     ddt_list = [1.2]
     pt_var_list = [0.2, 0.3, 0.4, 0.5]
 
@@ -21,12 +21,9 @@ if __name__ == "__main__":
               200: {"ATCS": [3.519, 1.252], "COVERT": 4.4},
               400: {"ATCS": [3.338, 1.209], "COVERT": 3.9}}
 
-    trained_model = ["1e-3_1_6_4", "5e-3_1_5_5"]
+    trained_model = ["lr_5e-3_K_1_T_entire_2/5_5"]
     trained_model += ["SSPT", "ATCS", "MDD", "COVERT"]
     # trained_model = ["SSPT", "ATCS", "MDD", "COVERT"]
-    simulation_dir = './output/thesis/simulation' if not cfg.use_vessl else "/simulation"
-    if not os.path.exists(simulation_dir):
-        os.makedirs(simulation_dir)
 
     for num_job in num_job_list:
         if cfg.use_vessl:
@@ -43,6 +40,10 @@ if __name__ == "__main__":
                     output_dict[test_i] = dict()
                     test_data = sample_data[test_i]
                     for model in trained_model:
+
+                        simulation_dir = f'./output/{model}/simulation' if not cfg.use_vessl else "/simulation"
+                        if not os.path.exists(simulation_dir):
+                            os.makedirs(simulation_dir)
 
                         torch.manual_seed(42)
                         random.seed(42)
@@ -66,7 +67,7 @@ if __name__ == "__main__":
                                            rule_weight=weight[num_job],
                                            ddt=ddt, pt_var=pt_var, is_train=False)
 
-                                model_path = "./tm/thesis/{0}.pt".format(model)
+                                model_path = "./output/{0}/model/episode-100.pt".format(model)
                                 agent = PPO(cfg, env.state_dim, env.action_dim).to(device)
                                 checkpoint = torch.load(model_path)
                                 agent.load_state_dict(checkpoint["model_state_dict"])
