@@ -4,7 +4,7 @@ import pandas as pd
 
 from agent.ppo import *
 from environment.test_env import *
-from cfg import *
+from miscellaneous.cfg import *
 
 # torch.manual_seed(42)
 # random.seed(42)
@@ -50,7 +50,7 @@ if __name__ == "__main__":
             import vessl
             vessl.init(organization="snu-eng-dgx", project="Final-General-PMSP", hp=cfg)
 
-        with open("./data/sample{0}.json".format(num_job), 'r') as f:
+        with open("../../data/sample{0}.json".format(num_job), 'r') as f:
             sample_data = json.load(f)
 
         for ddt in ddt_list:

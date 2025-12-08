@@ -4,8 +4,8 @@ import pandas as pd
 
 from agent.ppo import *
 from environment.test_env import *
-from cfg import *
-from create_data import *
+from miscellaneous.cfg import *
+from miscellaneous.create_data import *
 
 # torch.manual_seed(42)
 # random.seed(42)

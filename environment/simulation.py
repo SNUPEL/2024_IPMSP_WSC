@@ -24,7 +24,7 @@ class Source:
         self.monitor = monitor
         self.j_list = j_list  # job list
         self.lmbda = lmbda  # IAT 평균
-        self.iat = pd.read_csv('IAT100.csv').to_numpy()
+        self.iat = pd.read_csv('../../data/IAT100.csv').to_numpy()
         self.ddt = ddt  # due date tightness
         self.routing = routing  # routing class
         self.monitor = monitor

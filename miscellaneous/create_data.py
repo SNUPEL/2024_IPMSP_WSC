@@ -9,7 +9,7 @@ def get_sample(num_job, test_num):
 
     for i in range(test_num):
         sample_dict[i] = dict()
-        sample_dict[i]['processing_time'] = round(list(np.random.uniform(10, 20, size=num_job)),4)
+        sample_dict[i]['processing_time'] = [round(x, 4) for x in np.random.uniform(10, 20, size=num_job)]
         sample_dict[i]['feature'] = list(np.random.randint(0, 6, size=num_job))
 
     return sample_dict
