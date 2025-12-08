@@ -52,7 +52,7 @@ if __name__ == "__main__":
     if not os.path.exists(log_dir):
         os.makedirs(log_dir)
 
-    with open("sample{0}.json".format(num_job), 'r') as f:
+    with open("./data/sample{0}.json".format(num_job), 'r') as f:
         sample_data = json.load(f)
 
     output_dict = dict()

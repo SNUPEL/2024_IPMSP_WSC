@@ -3,7 +3,7 @@ import torch
 import json
 import math
 import time
-from cfg_local import Configure
+from miscellaneous.cfg_local import Configure
 from agent.ppo import *
 from environment.env import PMSP
 
@@ -31,7 +31,7 @@ if __name__ == "__main__":
         num_job = 100
         num_m = cfg.num_machine
 
-        with open("sample{0}.json".format(num_job), 'r') as f:
+        with open("./data/sample{0}.json".format(num_job), 'r') as f:
             sample_data = json.load(f)
 
         time = 	time.strftime('%Y%m%d_%H_%M_%S')

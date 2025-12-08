@@ -11,7 +11,7 @@ import math
 
 # from cfg import get_cfg
 
-from cfg_local import Configure
+from miscellaneous.cfg_local import Configure
 from agent.ppo import *
 # from environment.env_jiwon import PMSP
 from environment.env import PMSP
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     num_job = 100
     # num_job = cfg.num_job
 
-    with open("sample{0}.json".format(num_job), 'r') as f:
+    with open("./data/sample{0}.json".format(num_job), 'r') as f:
         sample_data = json.load(f)
 
     num_m = cfg.num_machine

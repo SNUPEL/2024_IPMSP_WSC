@@ -50,7 +50,7 @@ def test(num_job=200, num_m=5, ddt=None, sample_data=None, routing_rule=None, fi
 if __name__ == "__main__":
     rule_list = ["SSPT", "ATCS", "MDD", "COVERT"]
     num_job = 100
-    with open('../sample100.json', 'r') as f:
+    with open('./data/sample100.json', 'r') as f:
         sample_data = json.load(f)
     ddt_list = [1.0 + 0.2 * i for i in range(6)]
     output_dict = dict()

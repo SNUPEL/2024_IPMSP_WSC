@@ -33,7 +33,7 @@ if __name__ == "__main__":
             import vessl
             vessl.init(organization="snu-eng-dgx", project="Final-General-PMSP", hp=cfg)
 
-        with open("sample{0}.json".format(num_job), 'r') as f:
+        with open("./data/sample{0}.json".format(num_job), 'r') as f:
             sample_data = json.load(f)
 
         for ddt in ddt_list:
